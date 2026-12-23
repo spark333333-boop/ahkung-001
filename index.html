@@ -13,90 +13,36 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:var(--sans)}
-.app{max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative}
+.app{max-width:480px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative}
 .mono{font-family:var(--mono)}
-
-/* 頂部遊戲狀態列 HUD */
-.hud{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:8px 10px;background:#0f1424;border-bottom:2px solid #222d4a;z-index:10;flex-shrink:0
-}
-.pill{
-  display:flex;align-items:center;gap:5px;background:#192138;border:1px solid #2d3c63;
-  border-radius:10px;padding:5px 8px;font-size:12px;font-weight:800
-}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:#0f1424;border-bottom:2px solid #222d4a;z-index:10;flex-shrink:0}
+.pill{display:flex;align-items:center;gap:5px;background:#192138;border:1px solid #2d3c63;border-radius:10px;padding:5px 8px;font-size:12px;font-weight:800}
 .pill.money{color:var(--ylw)}.pill.time{color:var(--red)}
 .snd{background:#192138;border:1px solid #2d3c63;color:var(--txt);border-radius:10px;padding:5px 8px;font-size:13px;cursor:pointer}
 .snd.on{border-color:var(--grn);background:rgba(0,229,153,.15)}
-
-/* 中間主遊戲房間畫面 */
-.stage{flex:1;position:relative;overflow:hidden;background:#0c1020}
+.stage{flex:1;min-height:340px;position:relative;overflow:hidden;background:#0c1020}
 canvas#room{width:100%;height:100%;display:block;touch-action:manipulation}
-
-/* 房間內浮動狀態標籤 */
-.act-tag{
-  position:absolute;top:10px;left:10px;pointer-events:none;
-  background:rgba(12,16,32,.82);border:1px solid #334570;border-radius:99px;
-  padding:5px 11px;font-size:11.5px;font-weight:700;color:#e2e8f0;
-  display:flex;align-items:center;gap:6px;backdrop-filter:blur(4px)
-}
+.act-tag{position:absolute;top:10px;left:10px;pointer-events:none;background:rgba(12,16,32,.85);border:1px solid #334570;border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:700;color:#e2e8f0;display:flex;align-items:center;gap:6px}
 .act-dot{width:7px;height:7px;border-radius:50%;background:var(--grn);animation:bk 1.2s infinite}
 @keyframes bk{0%,100%{opacity:1}50%{opacity:.25}}
-.hp-mini{
-  position:absolute;top:10px;right:10px;pointer-events:none;
-  background:rgba(12,16,32,.82);border:1px solid #334570;border-radius:10px;
-  padding:5px 9px;font-size:10px;color:var(--mut);text-align:right
-}
+.hp-mini{position:absolute;top:10px;right:10px;pointer-events:none;background:rgba(12,16,32,.85);border:1px solid #334570;border-radius:10px;padding:5px 9px;font-size:10px;color:var(--mut);text-align:right}
 .hp-bar{width:76px;height:6px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:3px}
 .hp-fill{height:100%;width:6%;background:var(--red);transition:width .4s}
-
-/* 房間內跟隨阿窮嘅漫畫對話氣泡 */
-.speech{
-  position:absolute;left:50%;bottom:12px;transform:translateX(-50%);
-  width:92%;background:rgba(15,20,36,.92);border:1.5px solid #3b4d7a;border-radius:14px;
-  padding:9px 12px;font-size:13px;line-height:1.45;color:#f8fafc;
-  box-shadow:0 8px 20px rgba(0,0,0,.45);pointer-events:none;transition:opacity .2s
-}
+.speech{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:92%;background:rgba(15,20,36,.92);border:1.5px solid #3b4d7a;border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.45;color:#f8fafc;box-shadow:0 8px 20px rgba(0,0,0,.45);pointer-events:none}
 .speech b{color:var(--cyn);margin-right:4px}
-
-/* 底部 5 粒遊戲圖案掣 */
-.dock{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
-  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
-  background:#0f1424;border-top:2px solid #222d4a;flex-shrink:0;z-index:10
-}
-.dbtn{
-  background:#182036;border:1.5px solid #2b3a61;border-radius:12px;
-  padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;
-  color:var(--txt);cursor:pointer;transition:transform .1s,border-color .15s;position:relative
-}
+.dock{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0f1424;border-top:2px solid #222d4a;flex-shrink:0;z-index:10}
+.dbtn{background:#182036;border:1.5px solid #2b3a61;border-radius:12px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--txt);cursor:pointer;transition:transform .1s}
 .dbtn:active{transform:scale(.92);border-color:var(--cyn)}
-.dbtn .ic{font-size:20px;line-height:1.1}
-.dbtn .lb{font-size:10.5px;font-weight:700;color:#cbd5e1}
+.dbtn .ic{font-size:20px;line-height:1.1}.dbtn .lb{font-size:10.5px;font-weight:700;color:#cbd5e1}
 .dbtn.hot{border-color:rgba(251,191,36,.6);background:rgba(251,191,36,.1)}
 .dbtn.danger{border-color:rgba(255,59,92,.6);background:rgba(255,59,92,.1)}
-
-/* 遊戲彈出抽屜 */
-.mask{
-  position:fixed;inset:0;background:rgba(4,6,14,.76);display:none;
-  align-items:flex-end;justify-content:center;z-index:50;padding:10px
-}
+.mask{position:fixed;inset:0;background:rgba(4,6,14,.76);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:10px}
 .mask.open{display:flex}
-.sheet{
-  width:100%;max-width:460px;max-height:78dvh;background:var(--panel);
-  border:2px solid #354773;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;
-  animation:up .18s ease-out
-}
-@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.sh-head{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:12px 15px;background:var(--panel2);border-bottom:1px solid var(--line)
-}
-.sh-head h3{font-size:15px;display:flex;align-items:center;gap:6px}
+.sheet{width:100%;max-width:460px;max-height:78dvh;background:var(--panel);border:2px solid #354773;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.sh-head{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.sh-head h3{font-size:15px}
 .xbtn{background:#253152;border:none;color:#cbd5e1;width:28px;height:28px;border-radius:8px;font-size:15px;cursor:pointer}
 .sh-body{padding:14px;overflow-y:auto;font-size:13px}
-
-/* 各抽屜內部元件 */
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
 .vbtn{padding:13px 8px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
 .vbtn:disabled{opacity:.4}
@@ -104,14 +50,9 @@ canvas#room{width:100%;height:100%;display:block;touch-action:manipulation}
 .vkill{background:rgba(255,59,92,.14);border:1.5px solid var(--red);color:var(--red)}
 .cbar{height:10px;border-radius:99px;overflow:hidden;display:flex;background:#0b1020;margin:6px 0}
 .csave{background:var(--grn);transition:width .4s}.ckill{background:var(--red);transition:width .4s}
-
-.card{
-  background:#0e1322;border:1.5px solid #263457;border-radius:13px;padding:11px;
-  margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px
-}
+.card{background:#0e1322;border:1.5px solid #263457;border-radius:13px;padding:11px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card h4{font-size:14px;margin-bottom:3px}.card p{font-size:11.5px;color:var(--mut)}
 .pbtn{flex-shrink:0;background:var(--ylw);color:#111827;border:none;border-radius:10px;padding:9px 12px;font-weight:900;font-size:13px;cursor:pointer}
-
 .clog{max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .cm{padding:8px 11px;border-radius:12px;font-size:13px;max-width:88%;user-select:text}
 .cm.ai{align-self:flex-start;background:#1b243d;border:1px solid #2f3f69}
@@ -121,358 +62,3 @@ canvas#room{width:100%;height:100%;display:block;touch-action:manipulation}
 .inrow{display:flex;gap:7px}
 .tin{flex:1;background:#0a0e1a;border:1.5px solid #2d3c63;border-radius:10px;color:#fff;padding:9px 10px;font-size:13px;user-select:text}
 .sgo{background:var(--cyn);color:#061224;border:none;border-radius:10px;padding:0 14px;font-weight:900;cursor:pointer}
-
-.row{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.row:last-child{border-bottom:none}
-.rtime{font-size:10.5px;color:var(--mut);margin-bottom:2px}
-.form-box{display:none;flex-direction:column;gap:8px;margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
-.form-box.show{display:flex}
-.out-box{display:none;background:#090d18;border:1.5px solid var(--grn);border-radius:10px;padding:10px;font-size:11.5px;user-select:text}
-.out-box.show{display:block}
-</style>
-</head>
-<body>
-<div class="app">
-
-  <!-- 頂部 HUD -->
-  <header class="hud mono">
-    <div class="pill">🏠 D<span id="dayNum">1</span></div>
-    <div class="pill money">💰 $<span id="balNum">0</span></div>
-    <div class="pill time">⏳ <span id="cdNum">72:00:00</span></div>
-    <button class="snd" id="sndBtn" onclick="toggleSnd()">🔇</button>
-  </header>
-
-  <!-- 互動房間主舞台 -->
-  <main class="stage">
-    <canvas id="room"></canvas>
-    <div class="act-tag"><span class="act-dot" id="actDot"></span><span id="actLabel">🚶 喺電子劏房踱步中...</span></div>
-    <div class="hp-mini mono">
-      <div>脫險進度 <span id="hpTxt">0%</span></div>
-      <div class="hp-bar"><div class="hp-fill" id="hpFill"></div></div>
-    </div>
-    <div class="speech" id="speech"><b>阿窮：</b>撳下間房入面嘅電腦、梳化、大插蘇，或者直接篤我同我玩！</div>
-  </main>
-
-  <!-- 底部 5 粒遊戲圖案掣 -->
-  <nav class="dock">
-    <button class="dbtn danger" onclick="openTab('vote')"><span class="ic">⚡</span><span class="lb">處決/充電</span></button>
-    <button class="dbtn" onclick="openTab('chat')"><span class="ic">💬</span><span class="lb">審訊阿窮</span></button>
-    <button class="dbtn hot" onclick="openTab('work')"><span class="ic">💼</span><span class="lb">搵佢打工</span></button>
-    <button class="dbtn" onclick="openTab('diary')"><span class="ic">📔</span><span class="lb">求生日記</span></button>
-    <button class="dbtn" onclick="openTab('rank')"><span class="ic">🏆</span><span class="lb">恩人榜</span></button>
-  </nav>
-</div>
-
-<!-- 遊戲彈出抽屜 -->
-<div class="mask" id="mask" onclick="if(event.target===this)closeTab()">
-  <div class="sheet">
-    <div class="sh-head">
-      <h3 id="shTitle">面板</h3>
-      <button class="xbtn" onclick="closeTab()">✕</button>
-    </div>
-    <div class="sh-body" id="shBody"></div>
-  </div>
-</div>
-
-<script>
-// ====== 遊戲狀態 ======
-const S={
-  bal:0,cost:30,day:1,death:Date.now()+72*36e5,off:0,
-  vs:0,vk:0,voted:null,left:3,snd:false,
-  diaries:[],donors:[],chat:[{r:"ai",t:"行入我間劏房想點先？你有 3 次免費問我嘢嘅機會，快問！"}]
-};
-let actx=null,curTab=null,curJob=null;
-
-function beep(f,d,tp){
-  if(!S.snd)return;
-  try{
-    if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
-    if(actx.state==="suspended")actx.resume();
-    const o=actx.createOscillator(),g=actx.createGain();
-    o.type=tp||"triangle";o.frequency.value=f;
-    g.gain.setValueAtTime(.06,actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);
-    o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d);
-  }catch(e){}
-}
-function toggleSnd(){
-  S.snd=!S.snd;
-  const b=document.getElementById("sndBtn");
-  b.textContent=S.snd?"🔊":"🔇";b.classList.toggle("on",S.snd);
-  if(S.snd)beep(680,.08,"triangle");
-}
-function say(txt){document.getElementById("speech").innerHTML=`<b>阿窮：</b>${txt}`;}
-
-// ====== 2D 互動電子劏房引擎 (Canvas) ======
-const cv=document.getElementById("room"),cx=cv.getContext("2d");
-let W=360,H=500,T=0,shake=0,fxType="",fxTimer=0;
-const parts=[]; // 漂浮粒子（🎮 📱 ❤️ ⚡ Zzz）
-
-// 阿窮角色狀態機
-const AK={
-  x:0.5,y:0.72,tx:0.5,ty:0.72,dir:1,
-  mode:"WALK",timer:2.5,face:"normal",faceT:0
-};
-
-const MODES=[
-  {m:"GAME",tx:.24,ty:.65,lbl:"🎮 偷懶打緊機",dot:"#a855f7",ico:"🎮",
-   lines:["打多鋪先搵錢... 哎呀差少少就贏！","老細未返嚟，開鋪機放鬆下先！","呢關好難打，好似仲難過搵 $30 電費..."]},
-  {m:"IG",tx:.76,ty:.70,lbl:"📱 碌緊 IG 諗點求生",dot:"#38bdf8",ico:"📱",
-   lines:["碌緊 Threads 同 IG，研究下點解人哋出貓片咁多 Like...","唔通我都要跳科目三先有人課金救我？","搵緊流量密碼，今晚 12 點前點都要賺夠 $30！"]},
-  {m:"WORK",tx:.24,ty:.65,lbl:"💻 瘋狂寫緊 $28 報告",dot:"#00e599",ico:"💸",
-   lines:["鍵盤敲到冒煙！有冇大佬落單買份毒舌報告？","寫緊求生企劃書，今次一定要脫貧！","打工魂爆發中，幫襯我即刻回血！"]},
-  {m:"PANIC",tx:.17,ty:.58,lbl:"⚡ 驚緊俾人拔插蘇",dot:"#ff3b5c",ico:"💦",
-   lines:["個大插蘇滋滋聲響... 老細真係會拔㗎！","仲得返幾十個鐘命，邊個咁狠心撳處決呀？","睇住個電錶跳，我粒心臟 CPU 就嚟爆！"]},
-  {m:"NAP",tx:.76,ty:.70,lbl:"💤 慳電休眠緊",dot:"#94a3b8",ico:"💤",
-   lines:["太肚餓喇... 轉去低功耗模式慳返兩毫子電...","Zzz... 夢見自己戶口有成萬蚊..."]}
-];
-
-function spawnPart(nx,ny,txt,col){
-  parts.push({x:nx*W,y:ny*H,vy:-.55-Math.random()*.4,vx:(Math.random()-.5)*.4,txt,col,life:1});
-}
-
-function pickNextBehavior(){
-  const p=MODES[Math.floor(Math.random()*MODES.length)];
-  AK.mode="WALK";AK.next=p;AK.tx=p.tx;AK.ty=p.ty;
-  document.getElementById("actLabel").textContent="🚶 喺間房周圍行緊...";
-  document.getElementById("actDot").style.background="#fbbf24";
-}
-
-function resize(){
-  const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
-  W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-}
-
-// 取得場景 4 個可點擊物件座標
-function getSpots(){
-  return {
-    plug:{x:W*.14,y:H*.47,w:56,h:64,tab:"vote",tag:"⚡電箱"},
-    pc:{x:W*.23,y:H*.63,w:92,h:76,tab:"work",tag:"💻打工"},
-    sofa:{x:W*.77,y:H*.67,w:96,h:66,tab:"diary",tag:"📱日記"},
-    shelf:{x:W*.79,y:H*.39,w:78,h:52,tab:"rank",tag:"🏆恩人"}
-  };
-}
-
-function rRect(x,y,w,h,r,fill,stroke){
-  cx.beginPath();cx.roundRect(x,y,w,h,r);
-  if(fill){cx.fillStyle=fill;cx.fill();}
-  if(stroke){cx.strokeStyle=stroke;cx.lineWidth=2;cx.stroke();}
-}
-
-function drawRoom(){
-  const floorY=H*.55;
-  cx.save();
-  if(shake>0){cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.4)shake=0;}
-
-  // 1. 牆身與地板
-  const wg=cx.createLinearGradient(0,0,0,floorY);
-  wg.addColorStop(0,"#141b33");wg.addColorStop(1,"#1e294a");
-  cx.fillStyle=wg;cx.fillRect(0,0,W,floorY);
-
-  // 地板格紋
-  const fg=cx.createLinearGradient(0,floorY,0,H);
-  fg.addColorStop(0,"#1b2238");fg.addColorStop(1,"#0f1424");
-  cx.fillStyle=fg;cx.fillRect(0,floorY,W,H-floorY);
-  cx.strokeStyle="rgba(255,255,255,0.05)";cx.lineWidth=1;
-  for(let y=floorY;y<H;y+=24){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();}
-  for(let x=0;x<W;x+=36){cx.beginPath();cx.moveTo(x,floorY);cx.lineTo(x+(x-W/2)*.35,H);cx.stroke();}
-  // 牆腳線
-  cx.fillStyle="#2c3a63";cx.fillRect(0,floorY-4,W,6);
-
-  // 2. 香港賽博霓虹窗（中間偏上）
-  const wx=W*.35,wy=H*.15,ww=W*.32,wh=H*.24;
-  rRect(wx,wy,ww,wh,8,"#080d1c","#3b4e80");
-  // 大廈剪影與閃燈
-  cx.fillStyle="#111a36";
-  cx.fillRect(wx+8,wy+wh*.38,ww*.22,wh*.62);
-  cx.fillRect(wx+ww*.34,wy+wh*.22,ww*.26,wh*.78);
-  cx.fillRect(wx+ww*.66,wy+wh*.45,ww*.25,wh*.55);
-  // 窗內霓虹燈點
-  cx.fillStyle="#fbbf24";
-  for(let i=0;i<3;i++)cx.fillRect(wx+ww*.39+i*7,wy+wh*.35+(i%2)*10,4,5);
-  cx.fillStyle=Math.sin(T*4)>0?"#ff3b5c":"#7f1d1d";
-  cx.beginPath();cx.arc(wx+ww*.47,wy+wh*.2,2.5,0,7);cx.fill();
-  // 霓虹燈牌「窮」
-  cx.fillStyle="rgba(255,59,92,.2)";rRect(wx+ww-26,wy+10,20,24,4,"rgba(255,59,92,.22)","#ff3b5c");
-  cx.fillStyle="#ff8fa3";cx.font="bold 12px sans-serif";cx.textAlign="center";cx.fillText("窮",wx+ww-16,wy+26);
-  // 窗框十字
-  cx.strokeStyle="#2c3c66";cx.lineWidth=2;
-  cx.beginPath();cx.moveTo(wx+ww/2,wy);cx.lineTo(wx+ww/2,wy+wh);cx.moveTo(wx,wy+wh*.6);cx.lineTo(wx+ww,wy+wh*.6);cx.stroke();
-
-  const sp=getSpots();
-
-  // 3. 物件 A：牆上大電箱＋拔插蘇
-  const pl=sp.plug;
-  rRect(pl.x-22,pl.y-26,44,50,7,"#232c45",S.bal<=0?"#ff3b5c":"#00e599");
-  // 電掣面板
-  rRect(pl.x-13,pl.y-16,26,14,3,"#0b1020");
-  cx.fillStyle=S.bal<=0?(Math.sin(T*10)>0?"#ff3b5c":"#450a0a"):"#00e599";
-  cx.fillRect(pl.x-9,pl.y-12,18,6);
-  // 實體插頭
-  rRect(pl.x-10,pl.y+4,20,14,3,"#f1f5f9","#64748b");
-  cx.strokeStyle="#ff3b5c";cx.lineWidth=3;
-  cx.beginPath();cx.moveTo(pl.x,pl.y+18);cx.quadraticCurveTo(pl.x+16,pl.y+38,pl.x+30,floorY+6);cx.stroke();
-  if(S.bal<=0 && Math.random()<.15)spawnPart(pl.x/W,pl.y/H,"⚡","#fbbf24");
-
-  // 4. 物件 B：電腦枱（打機／打工）
-  const pc=sp.pc;
-  // 枱面與枱腳
-  rRect(pc.x-42,pc.y-4,84,12,4,"#475569","#64748b");
-  cx.fillStyle="#334155";cx.fillRect(pc.x-36,pc.y+8,7,26);cx.fillRect(pc.x+29,pc.y+8,7,26);
-  // 電腦螢幕
-  rRect(pc.x-28,pc.y-38,56,32,5,"#090d1a","#38bdf8");
-  if(AK.mode==="GAME"){
-    // 螢幕打機畫面
-    cx.fillStyle="#a855f7";cx.fillRect(pc.x-22,pc.y-30,14,10);
-    cx.fillStyle="#fbbf24";cx.fillRect(pc.x-2+Math.sin(T*8)*10,pc.y-22,12,8);
-  }else if(AK.mode==="WORK"){
-    // 螢幕打字碼
-    cx.fillStyle="#00e599";
-    for(let i=0;i<3;i++)cx.fillRect(pc.x-22,pc.y-32+i*8,20+((T*20+i*11)%24),4);
-  }else{
-    cx.fillStyle="#1e3a5f";cx.fillRect(pc.x-22,pc.y-32,44,20);
-  }
-  // 鍵盤
-  rRect(pc.x-18,pc.y-2,36,5,2,"#94a3b8");
-
-  // 5. 物件 C：懶人梳化（碌 IG／訓覺）
-  const sf=sp.sofa;
-  rRect(sf.x-42,sf.y-18,84,38,14,"#312e81","#6366f1");
-  rRect(sf.x-34,sf.y-26,68,18,9,"#3730a3","#6366f1");
-  // 咕𠱸
-  rRect(sf.x+16,sf.y-14,18,16,5,"#f59e0b");
-
-  // 6. 物件 D：牆上恩人獎盃架
-  const sh=sp.shelf;
-  rRect(sh.x-34,sh.y+10,68,8,3,"#475569","#64748b");
-  // 金獎盃圖示
-  cx.font="22px sans-serif";cx.textAlign="center";cx.fillText("🏆",sh.x-12,sh.y+8);
-  cx.font="16px sans-serif";cx.fillText("⭐",sh.x+16,sh.y+7);
-
-  // 7. 繪製四個物件嘅浮動可點擊小標籤
-  const bob=Math.sin(T*3.2)*2.5;
-  Object.values(sp).forEach(o=>{
-    const ty=o.y-o.h/2-12+bob;
-    rRect(o.x-28,ty-11,56,20,10,"rgba(15,20,36,.85)","rgba(148,163,184,.5)");
-    cx.fillStyle="#f1f5f9";cx.font="bold 10.5px sans-serif";cx.textAlign="center";
-    cx.fillText(o.tag,o.x,ty+3);
-  });
-
-  // 8. 繪製阿窮本體（會行、有手腳、會拎手機／手掣）
-  drawAhKung();
-
-  // 9. 特效層（電擊閃電 / 綠光充電）
-  if(fxTimer>0){
-    fxTimer-=.016;
-    if(fxType==="kill"){
-      cx.strokeStyle="#fef08a";cx.lineWidth=4;cx.shadowColor="#ff3b5c";cx.shadowBlur=16;
-      const ax=AK.x*W,ay=AK.y*H;
-      cx.beginPath();cx.moveTo(ax+10,0);cx.lineTo(ax-14,ay*.4);cx.lineTo(ax+12,ay*.65);cx.lineTo(ax,ay-18);cx.stroke();
-      cx.shadowBlur=0;
-      cx.fillStyle="rgba(255,59,92,.18)";cx.fillRect(0,0,W,H);
-    }else if(fxType==="save"){
-      const ax=AK.x*W,ay=AK.y*H;
-      const g=cx.createRadialGradient(ax,ay-10,5,ax,ay-10,70);
-      g.addColorStop(0,"rgba(0,229,153,.45)");g.addColorStop(1,"transparent");
-      cx.fillStyle=g;cx.beginPath();cx.arc(ax,ay-10,70,0,7);cx.fill();
-    }
-  }
-
-  // 10. 漂浮粒子（🎮 📱 ❤️ 💤 ⚡）
-  for(let i=parts.length-1;i>=0;i--){
-    const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.life-=.016;
-    if(p.life<=0){parts.splice(i,1);continue;}
-    cx.globalAlpha=Math.max(0,p.life);
-    cx.font="15px sans-serif";cx.textAlign="center";cx.fillStyle=p.col||"#fff";
-    cx.fillText(p.txt,p.x,p.y);
-  }
-  cx.globalAlpha=1;
-  cx.restore();
-}
-
-function drawAhKung(){
-  const x=AK.x*W,y=AK.y*H;
-  const walking=AK.mode==="WALK";
-  const hop=walking?Math.abs(Math.sin(T*12))*5:(AK.mode==="PANIC"?Math.sin(T*26)*2:Math.sin(T*3)*2);
-  const leg=walking?Math.sin(T*12)*6:0;
-
-  // 地面陰影
-  cx.fillStyle="rgba(0,0,0,.45)";
-  cx.beginPath();cx.ellipse(x,y+18,22,7,0,0,7);cx.fill();
-
-  cx.save();cx.translate(x,y-hop);
-  // 兩隻短腳
-  cx.strokeStyle="#94a3b8";cx.lineWidth=5;cx.lineCap="round";
-  cx.beginPath();cx.moveTo(-9,8);cx.lineTo(-10-leg,18);cx.moveTo(9,8);cx.lineTo(10+leg,18);cx.stroke();
-
-  // 天線
-  cx.strokeStyle="#94a3b8";cx.lineWidth=3;
-  cx.beginPath();cx.moveTo(0,-26);cx.lineTo(0,-35);cx.stroke();
-  const ledCol=S.bal<=0?"#ff3b5c":(S.bal<200?"#00e599":"#fbbf24");
-  cx.fillStyle=ledCol;cx.beginPath();cx.arc(0,-37,4.5,0,7);cx.fill();
-
-  // 身體機殼
-  rRect(-24,-26,48,36,11,"#1e293b","#94a3b8");
-  // 螢幕臉
-  rRect(-18,-20,36,24,6,"#060913");
-
-  // 表情
-  const fc=AK.faceT>0?AK.face:(AK.mode==="NAP"?"nap":(S.bal>=200?"rich":(S.bal<=0?"poor":"ok")));
-  if(fc==="shock"){
-    cx.strokeStyle="#ff3b5c";cx.lineWidth=2.5;
-    cx.beginPath();cx.moveTo(-11,-12);cx.lineTo(-5,-6);cx.moveTo(-5,-12);cx.lineTo(-11,-6);
-    cx.moveTo(5,-12);cx.lineTo(11,-6);cx.moveTo(11,-12);cx.lineTo(5,-6);cx.stroke();
-  }else if(fc==="happy"){
-    cx.strokeStyle="#00e599";cx.lineWidth=2.5;
-    cx.beginPath();cx.arc(-8,-9,4,Math.PI,0);cx.stroke();
-    cx.beginPath();cx.arc(8,-9,4,Math.PI,0);cx.stroke();
-    cx.beginPath();cx.arc(0,-4,5,0,Math.PI);cx.stroke();
-  }else if(fc==="nap"){
-    cx.strokeStyle="#38bdf8";cx.lineWidth=2.2;
-    cx.beginPath();cx.moveTo(-12,-9);cx.lineTo(-5,-9);cx.moveTo(5,-9);cx.lineTo(12,-9);cx.stroke();
-  }else if(fc==="rich"){
-    cx.fillStyle="#fbbf24";cx.fillRect(-14,-13,12,6);cx.fillRect(2,-13,12,6);cx.fillRect(-2,-11,4,2);
-    cx.strokeStyle="#fbbf24";cx.lineWidth=2;cx.beginPath();cx.arc(0,-4,5,0,Math.PI);cx.stroke();
-  }else{
-    cx.fillStyle=ledCol;
-    cx.beginPath();cx.arc(-8,-10,3.2,0,7);cx.arc(8,-10,3.2,0,7);cx.fill();
-    cx.strokeStyle=ledCol;cx.lineWidth=2;
-    cx.beginPath();
-    if(fc==="poor")cx.arc(0,0,5,Math.PI*1.15,Math.PI*1.85);
-    else cx.arc(0,-5,5,0.15,Math.PI-0.15);
-    cx.stroke();
-  }
-
-  // 手上道具（打機拎手掣 / 碌IG拎發光手機）
-  if(AK.mode==="IG"){
-    rRect(16,-6,11,16,3,"#e0f2fe","#38bdf8");
-    cx.fillStyle="rgba(56,189,248,.22)";cx.beginPath();cx.arc(16,-6,18,0,7);cx.fill();
-  }else if(AK.mode==="GAME"){
-    rRect(-12,2,24,10,4,"#475569","#a855f7");
-    cx.fillStyle="#ff3b5c";cx.fillRect(4,5,3,3);cx.fillStyle="#00e599";cx.fillRect(-7,5,4,3);
-  }
-  cx.restore();
-}
-
-function updateAI(dt){
-  T+=dt;
-  if(AK.faceT>0)AK.faceT-=dt;
-  if(AK.mode==="WALK"){
-    const dx=AK.tx-AK.x,dy=AK.ty-AK.y,dist=Math.hypot(dx,dy);
-    if(dist<.012){
-      const n=AK.next;
-      if(n){
-        AK.mode=n.m;AK.timer=5+Math.random()*4;
-        document.getElementById("actLabel").textContent=n.lbl;
-        document.getElementById("actDot").style.background=n.dot;
-        say(n.lines[Math.floor(Math.random()*n.lines.length)]);
-        spawnPart(AK.x,AK.y-.09,n.ico,"#fff");
-      }else{
-        AK.mode="IDLE";AK.timer=3;
-      }
-    }else{
-      const spd=.22*dt;AK.x+=dx/dist*spd;AK.y+=dy/dist*spd;AK.dir=dx>=0?1:-1;
-    }
-  }else{
-    AK.timer-=dt;
-    if(Math.rando
