@@ -464,4 +464,15 @@ function updateAI(dt){
       if(n){
         AK.mode=n.m;AK.timer=5+Math.random()*4;
         document.getElementById("actLabel").textContent=n.lbl;
-        document.
+        document.getElementById("actDot").style.background=n.dot;
+        say(n.lines[Math.floor(Math.random()*n.lines.length)]);
+        spawnPart(AK.x,AK.y-.09,n.ico,"#fff");
+      }else{
+        AK.mode="IDLE";AK.timer=3;
+      }
+    }else{
+      const spd=.22*dt;AK.x+=dx/dist*spd;AK.y+=dy/dist*spd;AK.dir=dx>=0?1:-1;
+    }
+  }else{
+    AK.timer-=dt;
+    if(Math.rando
