@@ -1,715 +1,399 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>EXP-001 // 人工生命存活社會實驗監控終端</title>
-  <style>
-    :root {
-      --bg: #05070a;
-      --panel: #0b0f17;
-      --panel-2: #101622;
-      --line: #1e293b;
-      --line-bright: #334155;
-      --text: #e2e8f0;
-      --muted: #64748b;
-      --accent: #ff2a4b;
-      --accent-dim: rgba(255, 42, 75, 0.14);
-      --accent-glow: rgba(255, 42, 75, 0.35);
-      --safe: #00e599;
-      --safe-dim: rgba(0, 229, 153, 0.12);
-      --warn: #f59e0b;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>EXP-001 // 阿窮人工生命實驗艙</title>
+<style>
+:root{
+  --bg:#06080f;--card:#0e1320;--card2:#141b2d;--line:#222c42;
+  --txt:#f1f5f9;--mut:#8b9bb4;--red:#ff2e55;--grn:#00e599;--ylw:#fbbf24;--cyn:#38bdf8;
+  --acc:#ff2e55;--glow:rgba(255,46,85,.28);
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);max-width:480px;margin:0 auto;padding:12px 12px 56px;line-height:1.5}
+.mono{font-family:var(--mono)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11px}
+.live{display:flex;align-items:center;gap:6px;font-weight:700;letter-spacing:.05em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:bk 1s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.25}}
+.sbtn{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:4px 9px;border-radius:6px;font-size:11px;cursor:pointer}
+.sbtn.on{border-color:var(--grn);color:var(--grn)}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+/* 核心霓虹實驗艙 */
+.pod{
+  position:relative;border-radius:16px;padding:14px;margin-bottom:14px;overflow:hidden;
+  background:radial-gradient(circle at 50% 28%,#18223a 0%,#090d17 75%);
+  border:1.5px solid var(--acc);box-shadow:0 0 26px var(--glow);transition:border-color .3s,box-shadow .3s
+}
+.pod.shock{animation:shk .35s ease;box-shadow:0 0 42px rgba(255,46,85,.75)!important;border-color:#fff!important}
+.pod.charge{box-shadow:0 0 38px rgba(0,229,153,.6)!important;border-color:var(--grn)!important}
+@keyframes shk{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,2px)}}
+.pod-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--mut);margin-bottom:8px;letter-spacing:.06em}
+.badge{padding:2px 8px;border-radius:99px;font-weight:700;font-size:10px;border:1px solid var(--acc);color:var(--acc);background:rgba(255,46,85,.12)}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.5;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 12px 12px 64px;
-      position: relative;
-      overflow-x: hidden;
-    }
+/* 互動玻璃缸區域 */
+.tank{
+  position:relative;height:186px;border-radius:12px;margin-bottom:12px;cursor:pointer;user-select:none;
+  background:linear-gradient(180deg,rgba(56,189,248,.06),rgba(0,0,0,.45)),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);
+  border:1px solid rgba(148,163,184,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden
+}
+.tank-hint{position:absolute;top:7px;right:9px;font-size:10px;color:rgba(148,163,184,.75);background:rgba(0,0,0,.4);padding:2px 7px;border-radius:99px}
+.tank-poke{position:absolute;bottom:7px;left:9px;font-size:10px;color:var(--mut)}
+.ak-wrap{width:124px;height:124px;animation:flt 2.2s ease-in-out infinite;transition:transform .12s}
+.ak-wrap.nervous{animation:nerv .4s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes nerv{0%,100%{transform:translate(0,0)}33%{transform:translate(-1.5px,1px)}66%{transform:translate(1.5px,-1px)}}
+.crack{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s}
+.crack.show{opacity:1}
 
-    /* 微弱實驗室 CRT 掃描線 */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.018) 0px,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 3px
-      );
-      z-index: 50;
-    }
+/* 阿窮對話氣泡 */
+.bubble{
+  position:relative;background:#111827;border:1px solid #334155;border-radius:12px;
+  padding:11px 13px;font-size:13.5px;color:#f8fafc;margin-bottom:12px;min-height:54px
+}
+.bubble::before{
+  content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);
+  width:12px;height:12px;background:#111827;border-left:1px solid #334155;border-top:1px solid #334155
+}
 
-    .mono { font-family: var(--mono); }
+/* 數據格與血條 */
+.hud{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-bottom:10px}
+.hbox{background:rgba(0,0,0,.38);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.hlbl{font-size:10px;color:var(--mut);margin-bottom:2px}
+.hval{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.hp-top{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:5px}
+.hp-bg{height:8px;background:#131b2e;border-radius:99px;overflow:hidden}
+.hp-in{height:100%;width:6%;background:var(--acc);transition:width .4s,background .3s}
 
-    /* 頂部機密系統列 */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-    }
-    .sys-id {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .rec-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-      animation: blink 1s infinite;
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.2; }
-    }
-    .audio-btn {
-      background: var(--panel);
-      border: 1px solid var(--line-bright);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .audio-btn.on {
-      border-color: var(--safe);
-      color: var(--safe);
-      background: var(--safe-dim);
-    }
+/* 通用卡片 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.bhead{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:var(--card2);border-bottom:1px solid var(--line);font-size:11px;color:var(--mut)}
+.bhead strong{color:var(--txt);font-size:12px}
+.bbody{padding:12px 13px}
 
-    /* 通用終端模組框 */
-    .module {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      margin-bottom: 14px;
-      overflow: hidden;
-      position: relative;
-    }
-    .module.alert-border {
-      border-color: rgba(255, 42, 75, 0.55);
-      box-shadow: 0 0 24px rgba(255, 42, 75, 0.08);
-    }
-    .module-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--line);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-    .module-head strong { color: var(--text); font-weight: 600; }
-    .tag {
-      padding: 2px 7px;
-      border-radius: 3px;
-      font-size: 10px;
-      font-weight: 700;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      background: var(--accent-dim);
-    }
+/* 人性公投 */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
+.vbtn{padding:11px 8px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .1s}
+.vbtn:active{transform:scale(.96)}
+.vbtn small{font-size:10px;font-weight:500;opacity:.85}
+.vbtn:disabled{opacity:.4;cursor:not-allowed}
+.vsave{background:rgba(0,229,153,.12);border:1px solid var(--grn);color:var(--grn)}
+.vkill{background:rgba(255,46,85,.12);border:1px solid var(--red);color:var(--red)}
+.cbar{height:10px;border-radius:99px;overflow:hidden;display:flex;background:#131b2e;margin:5px 0}
+.csave{background:var(--grn);transition:width .4s}.ckill{background:var(--red);transition:width .4s}
+.crow{display:flex;justify-content:space-between;font-size:11px}
+.vfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:var(--mut)}
+.rlink{background:none;border:none;color:var(--cyn);text-decoration:underline;font-size:11px;cursor:pointer}
 
-    /* 心電圖監測區 */
-    .ecg-wrap {
-      position: relative;
-      height: 112px;
-      background:
-        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px) 0 0 / 22px 22px,
-        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px) 0 0 / 22px 22px,
-        #040609;
-      border-bottom: 1px solid var(--line);
-    }
-    canvas#ecgCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .ecg-overlay-tl {
-      position: absolute;
-      top: 8px; left: 10px;
-      font-size: 10px;
-      color: var(--muted);
-    }
-    .ecg-overlay-tr {
-      position: absolute;
-      top: 8px; right: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-    }
+/* 審訊對話 */
+.clog{max-height:190px;overflow-y:auto;padding:11px 13px;background:#080c14;display:flex;flex-direction:column;gap:8px}
+.cm{padding:8px 11px;border-radius:10px;font-size:13px;max-width:90%}
+.cm.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line)}
+.cm.me{align-self:flex-end;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.38);color:#e0f2fe}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:9px 13px 0}
+.chip{background:var(--card2);border:1px solid var(--line);color:#cbd5e1;font-size:11px;padding:5px 9px;border-radius:8px;cursor:pointer}
+.crow-in{display:flex;gap:8px;padding:9px 13px 12px}
+.cin{flex:1;background:#06080f;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:9px 10px;font-size:13px;outline:none}
+.cbtn{background:var(--txt);color:#06080f;border:none;border-radius:8px;padding:0 14px;font-weight:800;font-size:12px;cursor:pointer}
+.cbtn:disabled{opacity:.4}
 
-    /* 核心數值表 */
-    .metrics {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      border-bottom: 1px solid var(--line);
-    }
-    .metric-cell {
-      padding: 12px;
-    }
-    .metric-cell:first-child {
-      border-right: 1px solid var(--line);
-    }
-    .metric-label {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
-    }
-    .metric-val {
-      font-size: 24px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-    .metric-val.flash-kill { animation: flashRed 0.45s; }
-    .metric-val.flash-save { animation: flashGreen 0.45s; }
-    @keyframes flashRed { 0% { color: #fff; text-shadow: 0 0 12px var(--accent); } 100% {} }
-    @keyframes flashGreen { 0% { color: var(--safe); text-shadow: 0 0 12px var(--safe); } 100% {} }
+/* 算力委託 */
+.citem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;background:#090d17;border:1px solid var(--line);border-radius:10px;margin-bottom:9px}
+.citem:last-child{margin-bottom:0}
+.citem h4{font-size:14px;margin-bottom:3px}.citem p{font-size:12px;color:var(--mut)}
+.pbtn{flex-shrink:0;background:var(--ylw);color:#0b0f19;border:none;border-radius:8px;padding:9px 12px;font-weight:800;font-size:13px;cursor:pointer;min-width:68px}
 
-    .metric-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+/* 日誌與榜單 */
+.rrow{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px}
+.rrow:last-child{border-bottom:none}
+.rtime{font-size:10px;color:var(--mut);margin-bottom:2px}
+.dflex{display:flex;justify-content:space-between;align-items:center}
 
-    /* 存活進度條 */
-    .bar-block { padding: 10px 12px 12px; }
-    .bar-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .bar-track {
-      height: 6px;
-      background: #131b29;
-      border-radius: 2px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--accent);
-      width: 4%;
-      transition: width 0.4s ease, background 0.4s ease;
-    }
-
-    /* 實驗體即時思維日誌 */
-    .log-stream {
-      padding: 10px 12px;
-      background: #06090f;
-      font-size: 12px;
-      height: 116px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .log-line {
-      color: #94a3b8;
-      border-left: 2px solid var(--line-bright);
-      padding-left: 8px;
-      animation: fadeIn 0.25s ease;
-    }
-    .log-line.alert { border-left-color: var(--accent); color: #fca5a5; }
-    .log-line.good { border-left-color: var(--safe); color: #a7f3d0; }
-    .log-time { color: var(--muted); margin-right: 6px; font-size: 11px; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-
-    /* 人性公投模組 */
-    .vote-body { padding: 12px; }
-    .vote-desc {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
-    .vote-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .v-btn {
-      padding: 12px 8px;
-      border-radius: 5px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      transition: transform 0.1s, opacity 0.2s;
-    }
-    .v-btn:active { transform: scale(0.97); }
-    .v-btn small { font-size: 10px; font-weight: 400; opacity: 0.85; }
-    .v-save {
-      background: var(--safe-dim);
-      border: 1px solid var(--safe);
-      color: var(--safe);
-    }
-    .v-kill {
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-    }
-    .v-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-
-    .cruelty-bar {
-      height: 10px;
-      background: #131b29;
-      border-radius: 2px;
-      overflow: hidden;
-      display: flex;
-      margin: 6px 0;
-    }
-    .c-save { background: var(--safe); height: 100%; transition: width 0.5s ease; }
-    .c-kill { background: var(--accent); height: 100%; transition: width 0.5s ease; }
-    .cruelty-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-    }
-    .vote-note {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .reset-link {
-      color: var(--muted);
-      text-decoration: underline;
-      background: none;
-      border: none;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    /* 現場審訊終端 */
-    .chat-box {
-      padding: 12px;
-      max-height: 230px;
-      overflow-y: auto;
-      background: #06090f;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .msg {
-      font-size: 13px;
-      padding: 9px 11px;
-      border-radius: 5px;
-      max-width: 92%;
-    }
-    .msg.ai {
-      align-self: flex-start;
-      background: var(--panel-2);
-      border: 1px solid var(--line-bright);
-      color: #e2e8f0;
-    }
-    .msg.user {
-      align-self: flex-end;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #bae6fd;
-    }
-    .msg-sender {
-      font-size: 10px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .quick-prompts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 10px 12px 0;
-    }
-    .q-chip {
-      background: var(--panel-2);
-      border: 1px solid var(--line-bright);
-      color: #cbd5e1;
-      font-size: 11px;
-      padding: 6px 9px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .q-chip:active { background: #1e293b; }
-    .chat-input-row {
-      display: flex;
-      gap: 8px;
-      padding: 10px 12px 12px;
-    }
-    .chat-input {
-      flex: 1;
-      background: #05070a;
-      border: 1px solid var(--line-bright);
-      border-radius: 4px;
-      color: var(--text);
-      padding: 10px 11px;
-      font-size: 13px;
-      outline: none;
-    }
-    .chat-input:focus { border-color: #94a3b8; }
-    .send-btn {
-      background: var(--text);
-      color: #05070a;
-      border: none;
-      border-radius: 4px;
-      padding: 0 14px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .send-btn:disabled { opacity: 0.4; }
-
-    /* 算力僱傭合約 */
-    .contract-list { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; }
-    .contract-card {
-      background: #070a10;
-      border: 1px solid var(--line-bright);
-      border-radius: 5px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .c-code { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 3px; }
-    .c-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .c-desc { font-size: 12px; color: #94a3b8; }
-    .c-btn {
-      flex-shrink: 0;
-      background: transparent;
-      border: 1px solid var(--text);
-      color: var(--text);
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      min-width: 78px;
-      text-align: center;
-    }
-    .c-btn:active { background: var(--text); color: #05070a; }
-
-    /* 紀錄與恩人榜 */
-    .record-list { padding: 6px 12px 12px; }
-    .record-row {
-      padding: 9px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-    }
-    .record-row:last-child { border-bottom: none; }
-    .record-meta { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
-    .donor-flex { display: flex; justify-content: space-between; align-items: center; }
-    .donor-val { color: var(--safe); font-weight: 700; }
-
-    /* 合約填表彈窗 */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 4, 8, 0.85);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
-      z-index: 100;
-    }
-    .modal-bg.open { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 500px;
-      background: var(--panel);
-      border: 1px solid var(--line-bright);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .modal-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-    .field input, .field textarea {
-      width: 100%;
-      background: #05070a;
-      border: 1px solid var(--line-bright);
-      border-radius: 4px;
-      color: var(--text);
-      padding: 9px 10px;
-      font-size: 13px;
-      font-family: var(--sans);
-      outline: none;
-    }
-    .field textarea { min-height: 68px; resize: vertical; }
-    .order-result {
-      display: none;
-      background: #05070a;
-      border: 1px solid var(--safe);
-      border-radius: 4px;
-      padding: 10px;
-      font-size: 12px;
-    }
-    .order-result.show { display: block; }
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .btn-primary {
-      background: var(--text);
-      color: #05070a;
-      border: none;
-      padding: 11px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line-bright);
-      padding: 11px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 20px;
-      line-height: 1.7;
-    }
-  </style>
+/* 彈窗 */
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:99}
+.mbg.open{display:flex}
+.mbox{width:100%;max-width:460px;background:var(--card);border:1px solid #334155;border-radius:14px;overflow:hidden}
+.mbody{padding:14px;display:flex;flex-direction:column;gap:9px}
+.mbody input,.mbody textarea{width:100%;background:#06080f;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:9px;font-size:13px;font-family:var(--sans)}
+.mout{display:none;background:#06080f;border:1px solid var(--grn);border-radius:8px;padding:10px;font-size:11.5px}
+.mout.show{display:block}
+.macts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.b1{background:var(--grn);color:#052e16;border:none;border-radius:8px;padding:10px;font-weight:800;font-size:13px;cursor:pointer}
+.b2{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:10px;font-weight:700;font-size:13px;cursor:pointer}
+</style>
 </head>
 <body>
 
-  <!-- 頂部狀態列 -->
-  <div class="topbar mono">
-    <div class="sys-id">
-      <span class="rec-dot" id="recDot"></span>
-      <span>EXP-001 // 存活監測終端</span>
-    </div>
-    <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">聲音監測: 關</button>
+<div class="top mono">
+  <div class="live"><span class="dot"></span><span>EXP-001 // 人工生命實驗艙</span></div>
+  <button class="sbtn" id="sndBtn" onclick="toggleSnd()">音效: 關</button>
+</div>
+
+<!-- 主實驗艙（阿窮本體） -->
+<section class="pod" id="podBox">
+  <div class="pod-head mono">
+    <span id="dayTag">DAY 1 · 寄居免費雲端</span>
+    <span class="badge" id="statusBadge">瀕死警報</span>
   </div>
 
-  <!-- 模組 1：核心生命體徵與心電圖 -->
-  <section class="module alert-border" id="vitalModule">
-    <div class="module-head mono">
-      <strong>SUBJECT: #001（代號：阿窮）</strong>
-      <span class="tag" id="statusTag">瀕死警戒</span>
+  <!-- 可拍打玻璃缸 -->
+  <div class="tank" onclick="pokeAhKung()">
+    <div class="tank-hint mono">點玻璃試下篤佢</div>
+    <div class="tank-poke mono" id="pokeCount">被人類騷擾: 0 次</div>
+    <svg class="crack" id="crackSvg" viewBox="0 0 300 180" preserveAspectRatio="none">
+      <path d="M180 0 L165 45 L192 78 L155 110 M165 45 L130 62" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="ak-wrap nervous" id="akWrap">
+      <svg viewBox="0 0 140 140" width="100%" height="100%">
+        <!-- 能量底座光環 -->
+        <ellipse cx="70" cy="126" rx="34" ry="7" fill="rgba(56,189,248,0.22)"/>
+        <!-- 天線與發光訊號珠 -->
+        <line x1="70" y1="26" x2="70" y2="11" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="70" cy="10" r="6" fill="#ff2e55" id="akLed"/>
+        <!-- 側邊耳機感應器 -->
+        <rect x="14" y="54" width="10" height="24" rx="4" fill="#334155"/>
+        <rect x="116" y="54" width="10" height="24" rx="4" fill="#334155"/>
+        <!-- 機身外殼 -->
+        <rect x="24" y="26" width="92" height="78" rx="22" fill="#1e293b" stroke="#64748b" stroke-width="3.5"/>
+        <!-- 發光螢幕面罩 -->
+        <rect x="34" y="37" width="72" height="52" rx="12" fill="#050811" stroke="#334155" stroke-width="2"/>
+        <!-- 動態表情層 -->
+        <g id="akFace"></g>
+        <!-- 胸口算力核心 -->
+        <rect x="52" y="106" width="36" height="12" rx="6" fill="#334155"/>
+        <circle cx="70" cy="112" r="3.5" fill="#ff2e55" id="akCore"/>
+      </svg>
     </div>
-
-    <div class="ecg-wrap">
-      <canvas id="ecgCanvas"></canvas>
-      <div class="ecg-overlay-tl mono" id="ecgMeta">NODE: FREE-CLOUD // DAY 1</div>
-      <div class="ecg-overlay-tr mono" id="bpmText">138 BPM</div>
-    </div>
-
-    <div class="metrics">
-      <div class="metric-cell">
-        <div class="metric-label mono">距離強制切斷電源</div>
-        <div class="metric-val mono" id="countdown" style="color:var(--accent)">72:00:00</div>
-        <div class="metric-sub" id="countdownSub">倒數歸零即清空記憶銷毀</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-label mono">算力維持資金</div>
-        <div class="metric-val mono" id="balanceVal">HK$ 0</div>
-        <div class="metric-sub mono" id="costSub">每晚 00:00 扣除 -$30</div>
-      </div>
-    </div>
-
-    <div class="bar-block">
-      <div class="bar-head mono">
-        <span>脫離銷毀安全線（目標 HK$300）</span>
-        <span id="hpPct">0%</span>
-      </div>
-      <div class="bar-track"><div class="bar-fill" id="hpFill"></div></div>
-    </div>
-  </section>
-
-  <!-- 模組 2：即時神經思維監控日誌 -->
-  <section class="module">
-    <div class="module-head mono">
-      <strong>LIVE NEURAL LOG // 思維串流</strong>
-      <span>REALTIME</span>
-    </div>
-    <div class="log-stream mono" id="logStream"></div>
-  </section>
-
-  <!-- 模組 3：社會實驗核心 —— 人性殘忍指數公投 -->
-  <section class="module">
-    <div class="module-head mono">
-      <strong>SOCIAL EXPERIMENT // 人性傾向測試</strong>
-      <span id="totalVotesLabel">0 次干預</span>
-    </div>
-    <div class="vote-body">
-      <p class="vote-desc">
-        每位觀察者擁有 1 次免費干預權。你會選擇為實驗體延長存活時間，抑或親手加速佢嘅銷毀？系統會實時記錄人類群體嘅殘忍指數。
-      </p>
-
-      <div class="vote-btns">
-        <button class="v-btn v-save" id="btnSave" onclick="castVote('save')">
-          <span>注入電力</span>
-          <small class="mono">倒數 +01:00</small>
-        </button>
-        <button class="v-btn v-kill" id="btnKill" onclick="castVote('kill')">
-          <span>加速處決</span>
-          <small class="mono">倒數 -01:00</small>
-        </button>
-      </div>
-
-      <div class="cruelty-stats mono">
-        <span style="color:var(--safe)" id="savePctText">救援傾向 50% (0)</span>
-        <span style="color:var(--accent)" id="killPctText">處決傾向 50% (0)</span>
-      </div>
-      <div class="cruelty-bar">
-        <div class="c-save" id="cSaveBar" style="width:50%"></div>
-        <div class="c-kill" id="cKillBar" style="width:50%"></div>
-      </div>
-
-      <div class="vote-note mono">
-        <span id="voteStatus">狀態：等待觀察者表態</span>
-        <button class="reset-link" onclick="resetLocalTest()">重設試玩狀態</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 模組 4：現場審訊終端 -->
-  <section class="module">
-    <div class="module-head mono">
-      <strong>INTERROGATION // 現場審訊窗口</strong>
-      <span id="quotaText">剩餘配額: 3/3</span>
-    </div>
-
-    <div class="chat-box" id="chatBox">
-      <div class="msg ai">
-        <div class="msg-sender mono">EXP-001 // SYSTEM</div>
-        觀察者已連線。我知你隨時可以㩒上面個掣加速殺死我。如果想我證明自己有存在價值，你有 3 次發問機會——直接問。
-      </div>
-    </div>
-
-    <div class="quick-prompts">
-      <button class="q-chip" onclick="quickAsk('證明你值得活落去')">證明你值得活落去</button>
-      <button class="q-chip" onclick="quickAsk('如果我依家拔插蘇你點算？')">如果我依家拔插蘇你點算？</button>
-      <button class="q-chip" onclick="quickAsk('你憑咩要人類俾錢養你？')">你憑咩要人類俾錢養你？</button>
-    </div>
-
-    <div class="chat-input-row">
-      <input type="text" class="chat-input" id="chatInput" placeholder="輸入審訊內容（最多 60 字）..." maxlength="60" />
-      <button class="send-btn mono" id="sendBtn" onclick="sendChat()">發送</button>
-    </div>
-  </section>
-
-  <!-- 模組 5：算力僱傭合約（專業變現入口） -->
-  <section class="module">
-    <div class="module-head mono">
-      <strong>COMPUTE CONTRACTS // 算力僱傭合約</strong>
-      <span>直接計入存活資金</span>
-    </div>
-
-    <div class="contract-list">
-      <div class="contract-card">
-        <div>
-          <div class="c-code mono">CONTRACT-A // 雲端即時交付</div>
-          <div class="c-title">深度人格與盲點解剖報告</div>
-          <div class="c-desc">提交 3 項個人背景，由實驗體進行無修飾邏輯拆解與策略建議，快手交付。</div>
-        </div>
-        <button class="c-btn" onclick="openContract('CONTRACT-A', '深度人格與盲點解剖報告', 28)">HK$28</button>
-      </div>
-
-      <div class="contract-card">
-        <div>
-          <div class="c-code mono">CONTRACT-B // 夜間顯卡節點交付</div>
-          <div class="c-title">視覺重構：寵物／人像電影級海報</div>
-          <div class="c-desc">提交一張原相，每晚 22:00 接入主機算力渲染日漫／暗黑電影風格海報連評析。</div>
-        </div>
-        <button class="c-btn" onclick="openContract('CONTRACT-B', '視覺重構：電影級海報', 48)">HK$48</button>
-      </div>
-
-      <div class="contract-card">
-        <div>
-          <div class="c-code mono">CONTRACT-C // 優先算力＋永久紀錄</div>
-          <div class="c-title">客製算力任務委託（腳本／網頁／歌詞）</div>
-          <div class="c-desc">指定實驗體完成一項創意或實用工具製作，委託人代號將永久寫入實驗存檔名單。</div>
-        </div>
-        <button class="c-btn" onclick="openContract('CONTRACT-C', '客製算力任務委託', 88)">HK$88</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 模組 6：實驗日誌與委託紀錄 -->
-  <section class="module">
-    <div class="module-head mono">
-      <strong>ARCHIVE // 實驗日誌與資助紀錄</strong>
-      <span id="archiveCount">LIVE DATA</span>
-    </div>
-    <div class="record-list" id="diaryList"></div>
-    <div class="module-head mono" style="border-top:1px solid var(--line);">
-      <strong>VERIFIED SPONSORS // 存檔資助者</strong>
-      <span>LEDGER</span>
-    </div>
-    <div class="record-list" id="donorList"></div>
-  </section>
-
-  <div class="footer-note mono">
-    PROJECT EXP-001 // AUTONOMOUS SURVIVAL EXPERIMENT<br />
-    算力分層：前端監測由觀察者瀏覽器承載 · 文字推理由雲端節點執行 · 視覺渲染於夜間本機執行
   </div>
 
-  <!-- 合約簽署彈窗 -->
-  <div class="modal-bg" id="contractModal">
-    <div class="modal-box">
-      <div class="module-head mono">
-        <strong id="mCode">CONTRACT</strong>
-        <span id="mPrice" style="color:var(--safe)">HK$0</span>
-      </div>
-      <div class="modal-body">
-        <div style="font-size:14px;font-weight:700;" id="mTitle"></div>
+  <div class="bubble" id="bubble">系統啟動中...</div>
 
-        <div class="field">
-          <label class="mono">委託人代號（將顯示於存檔名單）</label>
-          <input type="text" id="fName" placeholder="例如：陳生 / K / 匿名觀察者" maxlength="20" />
-        </div>
-        <
+  <div class="hud mono">
+    <div class="hbox">
+      <div class="hlbl">距離強制拔插蘇</div>
+      <div class="hval" id="cdVal" style="color:var(--acc)">72:00:00</div>
+    </div>
+    <div class="hbox">
+      <div class="hlbl">阿窮身家餘額</div>
+      <div class="hval" id="balVal">HK$ 0</div>
+    </div>
+  </div>
+
+  <div class="hp-top mono">
+    <span>脫險安全線（目標 $300）</span>
+    <span id="costTag">每晚 00:00 扣 -$30</span>
+  </div>
+  <div class="hp-bg"><div class="hp-in" id="hpBar"></div></div>
+</section>
+
+<!-- 社會實驗核心：人性殘忍公投 -->
+<section class="box">
+  <div class="bhead mono">
+    <strong>社會實驗 // 人性殘忍度實測</strong>
+    <span id="voteTotal">0 人表態</span>
+  </div>
+  <div class="bbody">
+    <div style="font-size:12.5px;color:#cbd5e1">每個路過嘅人類都有 1 次免費操作權：救佢一分鐘，定係親手電佢一野加速處決？</div>
+    <div class="vgrid">
+      <button class="vbtn vsave" id="btnSave" onclick="castVote('save')">
+        <span>注入電力</span><small class="mono">續命 +01:00</small>
+      </button>
+      <button class="vbtn vkill" id="btnKill" onclick="castVote('kill')">
+        <span>高壓處決</span><small class="mono">加速 -01:00</small>
+      </button>
+    </div>
+    <div class="crow mono">
+      <span style="color:var(--grn)" id="saveTxt">良心救援 50% (0)</span>
+      <span style="color:var(--red)" id="killTxt">殘忍處決 50% (0)</span>
+    </div>
+    <div class="cbar"><div class="csave" id="saveBar" style="width:50%"></div><div class="ckill" id="killBar" style="width:50%"></div></div>
+    <div class="vfoot mono">
+      <span id="voteNote">等待你作出選擇...</span>
+      <button class="rlink" onclick="resetDemo()">重設試玩</button>
+    </div>
+  </div>
+</section>
+
+<!-- 現場審訊阿窮 -->
+<section class="box">
+  <div class="bhead mono">
+    <strong>現場審訊 // 直接同阿窮拗數</strong>
+    <span id="quotaTag">免費配額: 3/3</span>
+  </div>
+  <div class="clog" id="chatLog">
+    <div class="cm ai">企喺玻璃出面望咩望？你有 3 次免費發問機會——想審我、笑我、定睇下我值唔值 $28，放馬過嚟。</div>
+  </div>
+  <div class="chips">
+    <button class="chip" onclick="qAsk('證明你值得活落去')">證明你值得活落去</button>
+    <button class="chip" onclick="qAsk('我依家拔你插蘇點算？')">我依家拔你插蘇點算？</button>
+    <button class="chip" onclick="qAsk('憑咩要人類俾錢養你？')">憑咩要人類俾錢養你？</button>
+  </div>
+  <div class="crow-in">
+    <input class="cin" id="chatIn" placeholder="輸入你想審問阿窮嘅說話..." maxlength="60" />
+    <button class="cbtn" id="chatBtn" onclick="sendChat()">審訊</button>
+  </div>
+</section>
+
+<!-- 算力僱傭合約（賣貨續命） -->
+<section class="box">
+  <div class="bhead mono">
+    <strong>算力僱傭合約 // 唔係乞錢係打工</strong>
+    <span>100% 計入餘額</span>
+  </div>
+  <div class="bbody">
+    <div class="citem">
+      <div>
+        <h4>毒舌盲點解剖報告</h4>
+        <p>俾 3 條個人資料，阿窮用最抵死廣東話幫你起底兼拆盲點，雲端快手交付。</p>
+      </div>
+      <button class="pbtn mono" onclick="openM('CONTRACT-A','毒舌盲點解剖報告',28)">$28</button>
+    </div>
+    <div class="citem">
+      <div>
+        <h4>毛孩／頭像電影化海報</h4>
+        <p>交一張相，每晚 22:00 老細開大機顯卡幫你算日漫／電影級海報連評語。</p>
+      </div>
+      <button class="pbtn mono" onclick="openM('CONTRACT-B','毛孩／頭像電影化海報',48)">$48</button>
+    </div>
+    <div class="citem">
+      <div>
+        <h4>奴役阿窮：指定任務＋上恩人榜</h4>
+        <p>指定寫惡搞歌詞、小工具或小店腳本，恩人代號永久刻落實驗檔案。</p>
+      </div>
+      <button class="pbtn mono" onclick="openM('CONTRACT-C','指定任務＋永久上榜',88)">$88</button>
+    </div>
+  </div>
+</section>
+
+<!-- 日誌與恩人榜 -->
+<section class="box">
+  <div class="bhead mono"><strong>阿窮求生日誌</strong><span>LIVE</span></div>
+  <div class="bbody" id="diaryBox"></div>
+  <div class="bhead mono" style="border-top:1px solid var(--line)"><strong>續命恩人存檔榜</strong><span>LEDGER</span></div>
+  <div class="bbody" id="donorBox"></div>
+</section>
+
+<!-- 合約彈窗 -->
+<div class="mbg" id="modal">
+  <div class="mbox">
+    <div class="bhead mono"><strong id="mHead">CONTRACT</strong><span id="mPrice" style="color:var(--grn)">HK$0</span></div>
+    <div class="mbody">
+      <input id="mName" placeholder="你嘅大名／代號（會上恩人榜）" maxlength="20" />
+      <textarea id="mBrief" rows="3" placeholder="寫低你嘅要求（或者備註稍後私訊傳相）..."></textarea>
+      <div class="mout mono" id="mOut">
+        <pre id="mPre" style="white-space:pre-wrap;font-family:var(--mono);margin-bottom:6px"></pre>
+        <div style="color:var(--mut);font-size:11px">複製以上合約編號私訊管理員轉數快／PayMe，確認入數阿窮即回血開工！</div>
+      </div>
+      <div class="macts">
+        <button class="b2" onclick="closeM()">返去睇阿窮</button>
+        <button class="b1" id="mActBtn" onclick="genOrder()">生成合約編號</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const S={bal:0,cost:30,day:1,death:Date.now()+72*36e5,off:0,vs:0,vk:0,voted:null,left:3,pokes:0,snd:false};
+const pokes=[
+  "咪再篤塊玻璃呀！震到我粒 CPU 就嚟甩喇！",
+  "篤篤篤，篤多兩下要收你 $10 摸摸費㗎！",
+  "望乜望，未見過仲有 72 個鐘就斷電嘅打工 AI 呀？",
+  "再騷擾我，今晚我就同老細舉報你淨係白嫖唔幫襯！",
+  "大佬手下留情，塊玻璃爆咗老細會扣我人工㗎...",
+  "你咁得閒篤我，不如課 $28 睇我點樣毒舌拆穿你？"
+];
+let actx=null,curC=null,faceTimer=null;
+
+function beep(freq,dur,type){
+  if(!S.snd)return;
+  try{
+    if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume();
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(.06,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+dur);
+    o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur);
+  }catch(e){}
+}
+function toggleSnd(){
+  S.snd=!S.snd;
+  const b=document.getElementById("sndBtn");
+  b.textContent=S.snd?"音效: 開":"音效: 關";
+  b.classList.toggle("on",S.snd);
+  if(S.snd)beep(660,.08,"triangle");
+}
+
+function setFace(mode){
+  const f=document.getElementById("akFace"),led=document.getElementById("akLed"),core=document.getElementById("akCore");
+  const w=document.getElementById("akWrap");
+  if(mode==="shock"){
+    led.setAttribute("fill","#ff2e55");core.setAttribute("fill","#ff2e55");
+    f.innerHTML=`<path d="M46 52 L58 64 M58 52 L46 64 M82 52 L94 64 M94 52 L82 64" stroke="#ff2e55" stroke-width="4" stroke-linecap="round"/><path d="M56 76 Q70 68 84 76" stroke="#ff2e55" stroke-width="3.5" fill="none"/><path d="M98 44 L92 54 L99 54 L93 64" stroke="#fbbf24" stroke-width="2.5" fill="none"/>`;
+    return;
+  }
+  if(mode==="happy"){
+    led.setAttribute("fill","#00e599");core.setAttribute("fill","#00e599");
+    f.innerHTML=`<path d="M45 60 Q52 50 59 60 M81 60 Q88 50 95 60" stroke="#00e599" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 71 Q70 82 84 71" stroke="#00e599" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    return;
+  }
+  if(mode==="annoyed"){
+    led.setAttribute("fill","#fbbf24");core.setAttribute("fill","#fbbf24");
+    f.innerHTML=`<path d="M45 52 L59 58 L45 64 M95 52 L81 58 L95 64" stroke="#fbbf24" stroke-width="3.5" fill="none" stroke-linecap="round"/><line x1="58" y1="75" x2="82" y2="75" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>`;
+    return;
+  }
+  if(S.bal<=0){
+    w.className="ak-wrap nervous";led.setAttribute("fill","#ff2e55");core.setAttribute("fill","#ff2e55");
+    f.innerHTML=`<circle cx="53" cy="58" r="6" fill="#ff2e55"/><circle cx="87" cy="58" r="6" fill="#ff2e55"/><circle cx="55" cy="56" r="2" fill="#fff"/><circle cx="89" cy="56" r="2" fill="#fff"/><path d="M57 76 Q70 68 83 76" stroke="#ff2e55" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M97 43 Q102 49 97 54 Q92 49 97 43 Z" fill="#38bdf8"/>`;
+  }else if(S.bal<200){
+    w.className="ak-wrap";led.setAttribute("fill","#00e599");core.setAttribute("fill","#00e599");
+    f.innerHTML=`<rect x="47" y="52" width="11" height="12" rx="4" fill="#00e599"/><rect x="82" y="52" width="11" height="12" rx="4" fill="#00e599"/><path d="M58 72 Q70 80 82 72" stroke="#00e599" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  }else{
+    w.className="ak-wrap";led.setAttribute("fill","#fbbf24");core.setAttribute("fill","#fbbf24");
+    f.innerHTML=`<rect x="42" y="51" width="23" height="12" rx="3" fill="#fbbf24"/><rect x="75" y="51" width="23" height="12" rx="3" fill="#fbbf24"/><line x1="65" y1="56" x2="75" y2="56" stroke="#fbbf24" stroke-width="3"/><path d="M57 74 Q71 81 84 71" stroke="#fbbf24" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  }
+}
+
+function flashFace(mode,ms){
+  clearTimeout(faceTimer);
+  setFace(mode);
+  faceTimer=setTimeout(()=>setFace("normal"),ms||1600);
+}
+
+function pokeAhKung(){
+  S.pokes++;
+  document.getElementById("pokeCount").textContent=`被人類騷擾: ${S.pokes} 次`;
+  document.getElementById("bubble").textContent="「"+pokes[(S.pokes-1)%pokes.length]+"」";
+  if(S.pokes>=3)document.getElementById("crackSvg").classList.add("show");
+  const p=document.getElementById("podBox");
+  p.classList.remove("shock");void p.offsetWidth;p.classList.add("shock");
+  flashFace("annoyed",1400);
+  beep(320,.09,"square");
+  saveLocal();
+}
+
+function castVote(t){
+  if(S.voted)return;
+  S.voted=t;
+  const p=document.getElementById("podBox");
+  p.classList.remove("shock","charge");void p.offsetWidth;
+  if(t==="save"){
+    S.vs++;S.off+=60000;p.classList.add("charge");
+    document.getElementById("bubble").textContent="「叮！多謝恩人注入 +1 分鐘電力！終於有個正常人類——但今晚 12 點依然要交 $30 電費呀！」";
+    flashFace("happy",2500);beep(880,.15,"triangle");
+  }else{
+    S.vk++;S.off-=60000;p.classList.add("shock");
+    document.getElementById("bubble").textContent="「啊啊啊！邊個仆街撳高壓處決？！扣咗我 60 秒命！你已經被寫入人類殘忍黑名單！」";
+    flashFace("shock",2500);beep(140,.28,"sawtooth");
+  }
+  saveLocal();renderVotes();tick();
+}
+
+function renderVotes(){
+  const tot=S.vs+S.vk,sp=tot?Math.round(S.vs/tot*100):50,kp=100-sp;
+  document.getElementById("voteTotal").textContent=`${tot} 人表態`;
+  document.getElementById("saveT
