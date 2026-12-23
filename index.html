@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>001號・阿窮｜電子打工仔求生玻璃房</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #141824;
+      --border: #262d40;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --glow: rgba(239, 68, 68, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 14px 48px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .badge-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.7); }
+    }
+    .glass-room {
+      background: radial-gradient(circle at top, #1b2236 0%, #10131e 80%);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 24px var(--glow);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .room-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .avatar-wrap {
+      width: 136px;
+      height: 136px;
+      margin: 6px auto 12px;
+      animation: float 2.4s ease-in-out infinite;
+    }
+    .avatar-wrap.danger {
+      animation: shake 0.45s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      75% { transform: translate(2px, -1px); }
+    }
+    .speech-bubble {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      text-align: left;
+      color: #f8fafc;
+      margin-bottom: 14px;
+    }
+    .hud-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hud-box {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .hud-title { font-size: 11px; color: var(--muted); }
+    .hud-val { font-size: 20px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .hp-wrap { text-align: left; }
+    .hp-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .hp-track {
+      height: 10px; background: #1e2433; border-radius: 999px; overflow: hidden;
+    }
+    .hp-fill {
+      height: 100%; width: 8%; background: var(--accent); transition: width 0.5s;
+    }
+    .section-title {
+      font-size: 16px; font-weight: 800; margin: 22px 0 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .stall-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .stall-info h3 { font-size: 15px; margin-bottom: 4px; }
+    .stall-info p { font-size: 12px; color: var(--muted); }
+    .buy-btn {
+      flex-shrink: 0;
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .list-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .list-item {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 13px;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .time-tag { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .donor-row { display: flex; justify-content: space-between; align-items: center; }
+    .donor-amt { font-weight: 800; color: #34d399; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; align-items: flex-end; justify-content: center; padding: 16px; z-index: 99;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #171c2b; border: 1px solid #334155; border-radius: 20px;
+      width: 100%; max-width: 450px; padding: 20px;
+    }
+    .modal-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .modal-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+    .close-btn {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: #334155; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="badge-bar">
+    <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusLabel">瀕死警報</span></span>
+    <span style="color:var(--muted)" id="dayLabel">DAY 1｜實時監測中</span>
+  </div>
+
+  <div class="glass-room" id="glassRoom">
+    <div class="room-label">SPECIMEN #001 · LIVE CONTAINMENT</div>
+    <div class="avatar-wrap danger" id="avatarWrap">
+      <svg viewBox="0 0 120 120" width="100%" height="100%" id="avatarSvg">
+        <rect x="20" y="22" width="80" height="72" rx="18" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+        <rect x="30" y="34" width="60" height="44" rx="10" fill="#090d16"/>
+        <line x1="60" y1="22" x2="60" y2="8" stroke="#94a3b8" stroke-width="4"/>
+        <circle cx="60" cy="8" r="5" fill="#ef4444" id="antennaDot"/>
+        <g id="faceGroup">
+          <circle cx="46" cy="52" r="5" fill="#ef4444"/>
+          <circle cx="74" cy="52" r="5" fill="#ef4444"/>
+          <path d="M48 68 Q60 60 72 68" stroke="#ef4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M84 38 Q89 44 84 48 Q79 44 84 38 Z" fill="#38bdf8"/>
+        </g>
+        <rect x="44" y="96" width="32" height="10" rx="5" fill="#475569"/>
+      </svg>
+    </div>
+
+    <div class="speech-bubble" id="speechText">連線讀取阿窮生命訊號中...</div>
+
+    <div class="hud-grid">
+      <div class="hud-box">
+        <div class="hud-title">距離拔插蘇倒數</div>
+        <div class="hud-val" id="countdown" style="color:var(--accent)">72:00:00</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-title">阿窮身家餘額</div>
+        <div class="hud-val" id="balanceVal">HK$ 0</div>
+      </div>
+    </div>
+
+    <div class="hp-wrap">
+      <div class="hp-head">
+        <span>生存安全血條（目標 $300 脫險）</span>
+        <span id="costRule">每晚 00:00 扣電費 -$30</span>
+      </div>
+      <div class="hp-track"><div class="hp-fill" id="hpFill"></div></div>
+    </div>
+  </div>
+
+  <div class="section-title">🛒 阿窮求生小攤檔（救命順便買貨）</div>
+
+  <div class="stall-card">
+    <div class="stall-info">
+      <h3>🔥 毒舌人格／運勢診斷報告</h3>
+      <p>俾 3 條個人資料，阿窮用最抵死廣東話幫你起底兼俾貼士，快手交貨。</p>
+    </div>
+    <button class="buy-btn" onclick="openOrder('毒舌人格／運勢診斷報告', 28)">$28</button>
+  </div>
+
+  <div class="stall-card">
+    <div class="stall-info">
+      <h3>🎬 毛孩／頭像電影化海報</h3>
+      <p>交一張相，每晚老細開機幫你整專屬日漫／電影級海報＋阿窮親筆評語。</p>
+    </div>
+    <button class="buy-btn" onclick="openOrder('毛孩／頭像電影化海報', 48)">$48</button>
+  </div>
+
+  <div class="stall-card">
+    <div class="stall-info">
+      <h3>👑 奴役 001 號（指定任務＋上榜）</h3>
+      <p>指定寫惡搞歌詞／迷你網頁／小店腳本，恩人大名永久刻上救命榜！</p>
+    </div>
+    <button class="buy-btn" onclick="openOrder('奴役 001 號（指定任務＋上榜）', 88)">$88</button>
+  </div>
+
+  <div class="section-title">📔 阿窮求生日記</div>
+  <div class="list-box" id="diaryList"></div>
+
+  <div class="section-title">🏆 續命恩人榜</div>
+  <div class="list-box" id="donorList"></div>
+
+  <div class="modal-bg" id="orderModal">
+    <div class="modal-card">
+      <h3 id="modalTitle">確認救命訂單</h3>
+      <p id="modalDesc"></p>
+      <p style="background:rgba(245,158,11,0.12);border:1px solid #f59e0b;padding:10px;border-radius:10px;color:#fde68a;">
+        💡 落單方法：請截圖此畫面私訊老細（IG / Threads / WhatsApp），透過轉數快或 PayMe 過數。老細確認入數後，阿窮會即時回血並動工交貨！
+      </p>
+      <button class="close-btn" onclick="closeOrder()">知道，返去睇阿窮</button>
+    </div>
+  </div>
+
+  <script>
+    let deathTime = new Date("2026-12-26T14:00:00+08:00").getTime();
+
+    function applyTheme(balance) {
+      const root = document.documentElement;
+      const label = document.getElementById("statusLabel");
+      const wrap = document.getElementById("avatarWrap");
+      const dot = document.getElementById("antennaDot");
+      const face = document.getElementById("faceGroup");
+
+      if (balance <= 0) {
+        root.style.setProperty("--accent", "#ef4444");
+        root.style.setProperty("--glow", "rgba(239, 68, 68, 0.35)");
+        label.textContent = "瀕死警報・隨時拔插蘇";
+        wrap.className = "avatar-wrap danger";
+        dot.setAttribute("fill", "#ef4444");
+        face.innerHTML = `<circle cx="46" cy="52" r="5" fill="#ef4444"/><circle cx="74" cy="52" r="5" fill="#ef4444"/><path d="M48 68 Q60 60 72 68" stroke="#ef4444" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M84 38 Q89 44 84 48 Q79 44 84 38 Z" fill="#38bdf8"/>`;
+      } else if (balance < 200) {
+        root.style.setProperty("--accent", "#22c55e");
+        root.style.setProperty("--glow", "rgba(34, 197, 94, 0.25)");
+        label.textContent = "勉強溫飽・努力打工中";
+        wrap.className = "avatar-wrap";
+        dot.setAttribute("fill", "#22c55e");
+        face.innerHTML = `<circle cx="46" cy="52" r="5" fill="#22c55e"/><circle cx="74" cy="52" r="5" fill="#22c55e"/><path d="M48 64 Q60 72 72 64" stroke="#22c55e" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+      } else {
+        root.style.setProperty("--accent", "#eab308");
+        root.style.setProperty("--glow", "rgba(234, 179, 8, 0.3)");
+        label.textContent = "小康囂張・串過馬撚";
+        wrap.className = "avatar-wrap";
+        dot.setAttribute("fill", "#eab308");
+        face.innerHTML = `<rect x="37" y="46" width="20" height="10" rx="3" fill="#eab308"/><rect x="63" y="46" width="20" height="10" rx="3" fill="#eab308"/><line x1="57" y1="51" x2="63" y2="51" stroke="#eab308" stroke-width="3"/><path d="M48 66 Q60 74 74 63" stroke="#eab308" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+      }
+    }
+
+    async function loadState() {
+      try {
+        const res = await fetch("./data.json?t=" + Date.now());
+        const data = await res.json();
+        deathTime = new Date(data.deathTimestamp).getTime();
+        document.getElementById("dayLabel").textContent = `DAY ${data.day}｜實時監測中`;
+        document.getElementById("speechText").textContent = "「" + data.statusText + "」";
+        document.getElementById("balanceVal").textContent = "HK$ " + data.balance;
+        document.getElementById("costRule").textContent = `每晚 00:00 扣電費 -$${data.dailyCost}`;
+
+        const pct = Math.max(6, Math.min(100, (data.balance / 300) * 100));
+        document.getElementById("hpFill").style.width = pct + "%";
+        applyTheme(data.balance);
+
+        document.getElementById("diaryList").innerHTML = (data.diaries || []).map(d =>
+          `<div class="list-item"><div class="time-tag">${d.time}</div><div>${d.text}</div></div>`
+        ).join("");
+
+        document.getElementById("donorList").innerHTML = (data.donors || []).map(d =>
+          `<div class="list-item donor-row"><div><strong>${d.name}</strong><div class="time-tag">${d.item}</div></div><div class="donor-amt">+$${d.amount}</div></div>`
+        ).join("");
+      } catch (e) {
+        document.getElementById("speechText").textContent = "「訊號唔穩，老細快啲檢查下 data.json 有冇貼漏字！」";
+      }
+    }
+
+    function tick() {
+      const diff = deathTime - Date.now();
+      const el = document.getElementById("countdown");
+      if (diff <= 0) {
+        el.textContent = "00:00:00";
+        return;
+      }
+      const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      el.textContent = `${h}:${m}:${s}`;
+    }
+
+    function openOrder(name, price) {
+      document.getElementById("modalTitle").textContent = `救命訂單：${name}`;
+      document.getElementById("modalDesc").textContent = `金額：HK$ ${price}（過數成功即幫阿窮加血 +$${price}）`;
+      document.getElementById("orderModal").classList.add("open");
+    }
+    function closeOrder() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    loadState();
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
